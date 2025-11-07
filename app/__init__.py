@@ -3,6 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_marshmallow import Marshmallow
 from flask_jwt_extended import JWTManager
 from flask_migrate import Migrate
+from flask_cors import CORS
 
 # Initialize extensions
 db = SQLAlchemy()
@@ -19,6 +20,8 @@ def create_app():
     ma.init_app(app)
     jwt.init_app(app)
     migrate.init_app(app, db)
+
+    CORS(app, origins=["http://localhost:5173", "http://127.0.0.1:5173"])
     
     # Import and register blueprints FIRST (before models)
     from app.routes.auth import auth_bp
